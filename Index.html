@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. TrueHorror - Submit Your Real-Life Scary Story</title>
+    <meta name="description" content="Share your disturbing experience. Selected stories may be narrated on Mr. TrueHorror YouTube channel.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#000000",
+                        accent: "#ffffff",
+                        gray: {
+                            900: "#111111",
+                            800: "#1a1a1a",
+                            700: "#2d2d2d"
+                        }
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out'
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { 'box-shadow': '0 0 5px rgba(255,255,255,0.3)' },
+                            '100%': { 'box-shadow': '0 0 20px rgba(255,255,255,0.6)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .logo-glow {
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-black text-white">
+    <!-- Header -->
+    <header class="bg-black border-b border-gray-800 sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="logo-glow w-12 h-12 bg-black border-2 border-white rounded-full relative">
+                        <div class="absolute top-2 left-1/2 transform -translate-x-1/2 w-6 h-8 bg-black border-l border-r border-t border-white rounded-t-full"></div>
+                        <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-white rounded-full"></div>
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-1 h-4 bg-white"></div>
+                        <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-8 border-transparent border-b-white"></div>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">Mr. TrueHorror</span>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white" id="mobileMenuButton" aria-label="Open menu">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium">Home</a>
+                    <a href="#submit" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium">Submit Story</a>
+                    <a href="#guidelines" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium">Guidelines</a>
+                    <a href="#about" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium">About</a>
+                    <a href="#contact" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium">Contact</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div class="hidden md:hidden mt-4 pb-2" id="mobileMenu">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium py-2 border-b border-gray-800">Home</a>
+                    <a href="#submit" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium py-2 border-b border-gray-800">Submit Story</a>
+                    <a href="#guidelines" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium py-2 border-b border-gray-800">Guidelines</a>
+                    <a href="#about" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium py-2 border-b border-gray-800">About</a>
+                    <a href="#contact" class="text-white hover:text-gray-300 transition-colors duration-300 font-medium py-2">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-black to-gray-900 px-4">
+            <div class="container mx-auto max-w-4xl text-center animate-fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight animate-slide-up">
+                    Submit Your Real-Life Scary Story to Mr. TrueHorror
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up" style="animation-delay: 0.2s">
+                    Share your disturbing experience. Selected stories may be narrated.
+                </p>
+                <button 
+                    onclick="scrollToSection('submit')" 
+                    class="bg-white text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-200 transition-all duration-300 transform hover:scale-105 animate-glow animate-slide-up"
+                    style="animation-delay: 0.4s"
+                >
+                    Submit Your Story
+                </button>
+            </div>
+        </section>
+
+        <!-- Submit Story Section -->
+        <section id="submit" class="py-20 bg-gray-900 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">Share Your Story</h2>
+                    <p class="text-gray-300 text-lg">Your experience could be featured on our channel</p>
+                </div>
+                
+                <form 
+                    action="https://formsubmit.co/mrtruehorrorinbox@gmail.com" 
+                    method="POST" 
+                    class="bg-gray-800 rounded-2xl p-8 shadow-2xl"
+                >
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://share.google/UWoI6DxtqUYsuMKMh">
+                    <input type="hidden" name="_subject" value="New Story Submission - Mr TrueHorror">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-300 mb-2">Name (Optional)</label>
+                            <input name="name" type="text" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 mb-2">Email (Optional)</label>
+                            <input name="email" type="email" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="your.email@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-300 mb-2">Story Title *</label>
+                        <input name="story_title" type="text" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="Give your story a compelling title" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-300 mb-2">Full Story *</label>
+                        <textarea 
+                            name="full_story"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white transition-colors min-h-[200px]" 
+                            placeholder="Tell us your story in detail. Include timeline, events, and emotions experienced."
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <div class="flex items-center mb-6">
+                        <input name="consent" type="checkbox" id="consent" class="w-4 h-4 bg-gray-700 border-gray-600 rounded focus:ring-white" required>
+                        <label for="consent" class="ml-2 text-gray-300 text-sm">
+                            I confirm this is a true story and give permission for it to be narrated on Mr. TrueHorror YouTube channel
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-white text-black py-4 rounded-lg font-semibold text-lg hover:bg-gray-200 transition-all duration-300 transform hover:scale-105">
+                        Submit Your Story
+                    </button>
+                </form>
+                
+                <div class="mt-4 text-center text-sm text-gray-400">
+                    By submitting, you give permission for the story to be narrated on Mr. TrueHorror. You may remain anonymous by leaving Name/Email blank.
+                </div>
+            </div>
+        </section>
+
+        <!-- Guidelines Section -->
+        <section id="guidelines" class="py-20 bg-black px-4">
+            <div class="container mx-auto max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">Submission Guidelines</h2>
+                    <p class="text-gray-300 text-lg">Please read before submitting your story</p>
+                </div>
+                
+                <div class="bg-gray-900 rounded-2xl p-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">True Stories Only</h3>
+                                <p class="text-gray-300">We only accept stories based on real experiences. No fiction or creepypasta.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Detailed Accounts</h3>
+                                <p class="text-gray-300">Provide as much detail as possible about the events, timeline, and your emotional state.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Clear Timeline</h3>
+                                <p class="text-gray-300">Help us understand when and how events unfolded chronologically.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Anonymous Submissions</h3>
+                                <p class="text-gray-300">You may submit anonymously by leaving name and email fields blank.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-times-circle text-red-400 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">No Copied Content</h3>
+                                <p class="text-gray-300">Do not submit stories that are not your own personal experience.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-400 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Narration Permission</h3>
+                                <p class="text-gray-300">Submission gives permission for your story to be narrated on our YouTube channel.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-gray-900 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">About Mr. TrueHorror</h2>
+                </div>
+                
+                <div class="bg-black rounded-2xl p-8 text-center">
+                    <p class="text-xl text-gray-300 leading-relaxed mb-6">
+                        Mr. TrueHorror brings real human fear to life through respectful, atmospheric narration. Every story is drawn from real experiences. If you lived through something unforgettable, your story may be featured.
+                    </p>
+                    <p class="text-lg text-gray-400">
+                        We believe that the most compelling horror stories are those that actually happened. Our mission is to give voice to these experiences while maintaining the utmost respect for those who lived through them.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-black px-4">
+            <div class="container mx-auto max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">Contact</h2>
+                    <p class="text-gray-300 text-lg">Get in touch with us</p>
+                </div>
+                
+                <form action="https://formsubmit.co/mrtruehorrorinbox@gmail.com" method="POST" class="bg-gray-900 rounded-2xl p-8">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="https://share.google/UWoI6DxtqUYsuMKMh">
+                    <div class="mb-6">
+                        <label class="block text-gray-300 mb-2">Your Message *</label>
+                        <textarea name="message" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white transition-colors min-h-[150px]" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-300 mb-2">Your Email *</label>
+                        <input name="reply_to" type="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-white text-black py-4 rounded-lg font-semibold text-lg hover:bg-gray-200 transition-all duration-300 transform hover:scale-105">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-12 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="logo-glow w-8 h-8 bg-black border-2 border-white rounded-full relative">
+                        <div class="absolute top-1 left-1/2 transform -translate-x-1/2 w-4 h-6 bg-black border-l border-r border-t border-white rounded-t-full"></div>
+                        <div class="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-6 h-1 bg-white rounded-full"></div>
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-1 h-3 bg-white"></div>
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-3 border-r-3 border-b-6 border-transparent border-b-white"></div>
+                    </div>
+                    <span class="text-lg font-bold">Mr. TrueHorror</span>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="YouTube"><i class="fab fa-youtube text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label
